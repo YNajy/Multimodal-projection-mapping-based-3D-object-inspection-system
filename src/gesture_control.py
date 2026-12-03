@@ -1,10 +1,8 @@
 import cv2
 import mediapipe as mp
 import math
-import socket
 
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-server_address = ("127.0.0.1", 5052)
+from udp_client import send_command
 
 mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
@@ -83,8 +81,7 @@ while True:
         reset_sent = False
 
     if command and command != last_command:
-        sock.sendto(command.encode(), server_address)
-        print("Sent:", command)
+        send_command(command)
         last_command = command
 
     if not command:

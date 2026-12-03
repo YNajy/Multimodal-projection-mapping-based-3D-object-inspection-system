@@ -5,20 +5,28 @@
 Bachelor's thesis, Technical University of Sofia, Faculty of Computer Systems and Technologies (2026).
 Author: Yana Najy · Supervisor: Prof. PhD Milena Lazarova
 
-This project contains Python input modules that let a user inspect a projection-mapped 3D object hands-free, using **hand gestures** and **voice commands**. Recognized commands are sent as UDP messages to the rendering/projection application listening on `127.0.0.1:5052`.
+This project contains Python input modules that let a user inspect a projection-mapped 3D object hands-free, using **hand gestures** and **voice commands**. Recognized commands are sent as UDP messages to the rendering/projection application listening on `127.0.0.1:5052` (configurable in `src/config.py`).
 
-## Modules
+## Project structure
 
-| File | Description |
-|------|-------------|
-| `gesture_control.py` | Webcam hand tracking (MediaPipe + OpenCV). Recognizes pinch → `ZOOM`, open hand → `ROTATE`, fist → `RESET`. |
-| `voice_control.py` | Speech recognition (Google Speech API via `SpeechRecognition`). Maps spoken words to commands such as `ROTATE`, `ZOOM`, `RESET` and component selection (`HEAD`, `LEFT_ARM`, `RIGHT_ARM`, `LEFT_LEG`, `RIGHT_LEG`, `ARM`, `LEG`). |
-| `send_test_command.py` | Small utility to send a single command manually, for testing the receiver. |
+```
+├── src/
+│   ├── gesture_control.py     # Webcam hand tracking (MediaPipe + OpenCV): pinch → ZOOM, open hand → ROTATE, fist → RESET
+│   ├── voice_control.py       # Speech recognition: rotate/zoom/reset and part selection (HEAD, LEFT_ARM, RIGHT_ARM, LEFT_LEG, RIGHT_LEG, ARM, LEG)
+│   ├── send_test_command.py   # Send a single command manually to test the receiver
+│   ├── udp_client.py          # Shared UDP sender used by all modules
+│   └── config.py              # Receiver address (host/port)
+├── docs/
+│   ├── thesis/                # Full bachelor's thesis (PDF)
+│   └── presentation/          # Thesis defense slides (PDF)
+├── requirements.txt
+└── README.md
+```
 
 ## Documents
 
-- [Bachelor's thesis (PDF)](docs/Bachelor_Thesis_Multimodal_Projection_Mapping_3D_Inspection.pdf)
-- [Thesis defense presentation (PDF)](docs/Thesis_Defense_Presentation.pdf)
+- [Bachelor's thesis (PDF)](docs/thesis/Bachelor_Thesis_Multimodal_Projection_Mapping_3D_Inspection.pdf)
+- [Thesis defense presentation (PDF)](docs/presentation/Thesis_Defense_Presentation.pdf)
 
 ## Setup
 
@@ -35,6 +43,6 @@ On macOS, PyAudio needs PortAudio: `brew install portaudio`.
 Start the receiving application (listening for UDP on port 5052), then run one or both input modules:
 
 ```bash
-python gesture_control.py   # press 'q' to quit
-python voice_control.py
+python src/gesture_control.py   # press 'q' to quit
+python src/voice_control.py
 ```

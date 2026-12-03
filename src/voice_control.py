@@ -1,9 +1,6 @@
 import speech_recognition as sr
-import socket
 
-# Socket setup
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-server_address = ("127.0.0.1", 5052)
+from udp_client import send_command
 
 recognizer = sr.Recognizer()
 mic = sr.Microphone()
@@ -11,11 +8,6 @@ mic = sr.Microphone()
 recognizer.energy_threshold = 300
 recognizer.pause_threshold = 0.6
 recognizer.dynamic_energy_threshold = True
-
-
-def send_command(command):
-    sock.sendto(command.encode(), server_address)
-    print("Sent:", command)
 
 
 def detect_command(text):
