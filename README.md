@@ -1,4 +1,6 @@
-# Multimodal Projection Mapping-Based 3D Object Inspection System Using Gesture and Voice Interaction
+# Touchless 3D Inspection: Control Projection-Mapped Objects with Gestures and Voice
+
+> **Bachelor's thesis:** *Multimodal Projection Mapping-Based 3D Object Inspection System Using Gesture and Voice Interaction*
 
 Bachelor's thesis, Technical University of Sofia, Faculty of Computer Systems and Technologies (2026).
 Author: Yana Najy · Supervisor: Prof. PhD Milena Lazarova
